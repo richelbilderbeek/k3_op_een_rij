@@ -33,8 +33,6 @@ struct Game
   int GetCols() const noexcept;
   int GetRows() const noexcept;
   Square GetSquare(const int x, const int y) const noexcept;
-  static std::string GetVersion() noexcept;
-  static std::vector<std::string> GetVersionHistory() noexcept;
 
   ///GetWinner returns the index of the winner.
   ///Returns draw if the board is full without a winner
@@ -71,13 +69,12 @@ private:
   bool IsPlayerHuman(const Player player, const std::bitset<3>& is_player_human) const noexcept;
 
   ///Returns nothing if there is no move left
-  std::optional<Move> MakeRandomMove() const;
+  Move MakeRandomMove() const;
   Square PlayerToSquare(const Player player) const noexcept;
   Player SquareToPlayer(const Square square) const noexcept;
   Winner SquareToWinner(const Square square) const noexcept;
 };
 
-std::ostream& operator<<(std::ostream& os, const Game& c);
 
 } //~namespace con3
 } //~namespace ribi

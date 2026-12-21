@@ -1,3 +1,4 @@
+#include <QLabel>
 #include <QPushButton>
 #include <QStackedWidget>
 #include <QtTest>
@@ -63,6 +64,74 @@ private slots:
       girl = koer::GetNext(girl);
     }
     QCOMPARE(girl, BlondeGirl::kathleen);
+  }
+
+  void computer_fills_a_vertical_gap()
+  {
+    con3::Game g(5, 5);
+    g.DoMove(0, 0); g.DoMove(4, 4); g.DoMove(2, 4);
+    g.DoMove(0, 2); g.DoMove(4, 0); g.DoMove(3, 2);
+    const con3::Move m{g.SuggestMove(std::bitset<3>(0))};
+    QCOMPARE(m.GetX(), 0);
+    QCOMPARE(m.GetY(), 1);
+  }
+
+  void humans_can_play_a_draw()
+  {
+    koer::QtK3OpEenRijMainWindow w;
+    w.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&w));
+    koer::QtK3OpEenRijSelectPlayerWidget * const select
+      = w.findChild<koer::QtK3OpEenRijSelectPlayerWidget *>();
+    QCOMPARE(select->GetIsPlayerHuman(), std::bitset<3>(0b111));
+    QTest::mouseClick(FindButton(w, "&Begin spel"), Qt::LeftButton);
+    koer::QtK3OpEenRijBoardWidget * const board = w.findChild<koer::QtK3OpEenRijBoardWidget *>();
+    QVERIFY(board);
+    //Player (x + y / 2) % 3 gets square (x, y): this never gives three in a row
+    std::array<std::vector<QPoint>, 3> squares;
+    for (int x = 0; x != 15; ++x)
+    {
+      for (int y = 0; y != 8; ++y)
+      {
+        squares[(x + (y / 2)) % 3].push_back(QPoint(x, y));
+      }
+    }
+    for (int i = 0; i != 40; ++i)
+    {
+      for (int player = 0; player != 3; ++player)
+      {
+        const QPoint p{squares[player][i]};
+        QTest::mouseClick(board, Qt::LeftButton, {}, board->GetSquareCenter(p.x(), p.y()));
+      }
+    }
+    bool found_draw{false};
+    for (QLabel * const label: w.findChildren<QLabel *>())
+    {
+      if (label->text() == "Gelijkspel") found_draw = true;
+    }
+    QVERIFY(found_draw);
+  }
+
+  void names_are_known()
+  {
+    using namespace koer;
+    QCOMPARE(GetNext(RedHairedGirl::karen), RedHairedGirl::hanne);
+    QCOMPARE(GetNext(BlackHairedGirl::kristel), BlackHairedGirl::marthe);
+    QCOMPARE(GetNext(BlackHairedGirl::marthe), BlackHairedGirl::david);
+    QCOMPARE(GetNext(RedHairedGirl::tyler), RedHairedGirl::karen);
+    QCOMPARE(GetNext(BlackHairedGirl::david), BlackHairedGirl::kristel);
+    QCOMPARE(GetNext(BlondeGirl::matt), BlondeGirl::kathleen);
+    QCOMPARE(ToStr(RedHairedGirl::karen), std::string("Karen"));
+    QCOMPARE(ToStr(RedHairedGirl::hanne), std::string("Hanne"));
+    QCOMPARE(ToStr(RedHairedGirl::tyler), std::string("Tyler"));
+    QCOMPARE(ToStr(BlackHairedGirl::kristel), std::string("Kristel"));
+    QCOMPARE(ToStr(BlackHairedGirl::marthe), std::string("Marthe"));
+    QCOMPARE(ToStr(BlackHairedGirl::david), std::string("David"));
+    QCOMPARE(ToStr(BlondeGirl::kathleen), std::string("Kathleen"));
+    QCOMPARE(ToStr(BlondeGirl::josje), std::string("Josje"));
+    QCOMPARE(ToStr(BlondeGirl::klaasje), std::string("Klaasje"));
+    QCOMPARE(ToStr(BlondeGirl::matt), std::string("Matt"));
+    QVERIFY(!QPixmap(QtK3OpEenRijResources::GetIconFilename()).isNull());
   }
 
   void three_in_a_row_wins()

@@ -117,8 +117,8 @@ const QPixmap& ribi::koer::QtK3OpEenRijBoardWidget::GetPixmap(
     case con3::Square::empty  : return m_empty;
     case con3::Square::player1: return m_players[0];
     case con3::Square::player2: return m_players[1];
-    case con3::Square::player3: return m_players[2];
+    default: break;
   }
-  assert(!"Should not get here");
-  return m_empty;
+  assert(square == con3::Square::player3);
+  return m_players[2];
 }

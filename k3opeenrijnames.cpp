@@ -4,16 +4,6 @@
 #include <iostream>
 #include <stdexcept>
 
-std::vector<ribi::koer::BlackHairedGirl> ribi::koer::GetBlackHairedGirls() noexcept
-{
-  return
-  {
-    ribi::koer::BlackHairedGirl::kristel,
-    ribi::koer::BlackHairedGirl::marthe,
-    ribi::koer::BlackHairedGirl::david
-  };
-}
-
 ribi::koer::BlackHairedGirl ribi::koer::GetNext(
   const BlackHairedGirl girl
 ) noexcept
@@ -22,10 +12,10 @@ ribi::koer::BlackHairedGirl ribi::koer::GetNext(
   {
     case BlackHairedGirl::kristel: return BlackHairedGirl::marthe;
     case BlackHairedGirl::marthe: return BlackHairedGirl::david;
-    case BlackHairedGirl::david: return BlackHairedGirl::kristel;
+    default: break;
   }
-  assert(!"Should not get here");
-  return BlackHairedGirl::marthe;
+  assert(girl == BlackHairedGirl::david);
+  return BlackHairedGirl::kristel;
 }
 
 ribi::koer::BlondeGirl ribi::koer::GetNext(const BlondeGirl girl) noexcept
@@ -36,73 +26,60 @@ ribi::koer::BlondeGirl ribi::koer::GetNext(const BlondeGirl girl) noexcept
     case BlondeGirl::josje: return BlondeGirl::klaasje;
     case BlondeGirl::klaasje: return BlondeGirl::julia;
     case BlondeGirl::julia: return BlondeGirl::matt;
-    case BlondeGirl::matt: return BlondeGirl::kathleen;
+    default: break;
   }
-  assert(!"Should not get here");
-  return BlondeGirl::josje;
+  assert(girl == BlondeGirl::matt);
+  return BlondeGirl::kathleen;
 
 }
 
 ribi::koer::RedHairedGirl ribi::koer::GetNext(const RedHairedGirl girl) noexcept
 {
-  switch (girl) {
+  switch (girl)
+  {
     case RedHairedGirl::karen: return RedHairedGirl::hanne;
     case RedHairedGirl::hanne: return RedHairedGirl::tyler;
-    case RedHairedGirl::tyler: return RedHairedGirl::karen;
+    default: break;
   }
-  assert(!"Should not get here");
-  return RedHairedGirl::hanne;
+  assert(girl == RedHairedGirl::tyler);
+  return RedHairedGirl::karen;
 }
 
 std::string ribi::koer::ToStr(const BlackHairedGirl girl) noexcept
 {
-  switch (girl) {
+  switch (girl)
+  {
     case BlackHairedGirl::kristel: return "Kristel";
     case BlackHairedGirl::marthe: return "Marthe";
-    case BlackHairedGirl::david: return "David";
+    default: break;
   }
-  assert(!"Should not get here");
-  return "Kristel";
+  assert(girl == BlackHairedGirl::david);
+  return "David";
 }
 
 std::string ribi::koer::ToStr(const BlondeGirl girl) noexcept
 {
-  switch (girl) {
+  switch (girl)
+  {
     case BlondeGirl::kathleen: return "Kathleen";
     case BlondeGirl::josje: return "Josje";
     case BlondeGirl::klaasje: return "Klaasje";
     case BlondeGirl::julia: return "Julia";
-    case BlondeGirl::matt: return "Matt";
+    default: break;
   }
-  assert(!"Should not get here");
-  return "Kathleen";
+  assert(girl == BlondeGirl::matt);
+  return "Matt";
 }
 
 std::string ribi::koer::ToStr(const RedHairedGirl girl) noexcept
 {
-  switch (girl) {
+  switch (girl)
+  {
     case RedHairedGirl::karen: return "Karen";
     case RedHairedGirl::hanne: return "Hanne";
-    case RedHairedGirl::tyler: return "Tyler";
+    default: break;
   }
-  assert(!"Should not get here");
-  return "Karen";
+  assert(girl == RedHairedGirl::tyler);
+  return "Tyler";
 }
 
-std::ostream& ribi::koer::operator<<(std::ostream& os, const BlackHairedGirl g) noexcept
-{
-  os << ToStr(g);
-  return os;
-}
-
-std::ostream& ribi::koer::operator<<(std::ostream& os, const BlondeGirl g) noexcept
-{
-  os << ToStr(g);
-  return os;
-}
-
-std::ostream& ribi::koer::operator<<(std::ostream& os, const RedHairedGirl g) noexcept
-{
-  os << ToStr(g);
-  return os;
-}

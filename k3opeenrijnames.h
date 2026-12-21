@@ -16,7 +16,6 @@ enum class BlackHairedGirl
   david
 };
 
-std::vector<BlackHairedGirl> GetBlackHairedGirls() noexcept;
 enum class BlondeGirl { kathleen, josje, klaasje, julia, matt };
 enum class RedHairedGirl { karen, hanne, tyler };
 
@@ -28,9 +27,6 @@ std::string ToStr(const BlackHairedGirl girl) noexcept;
 std::string ToStr(const BlondeGirl girl) noexcept;
 std::string ToStr(const RedHairedGirl girl) noexcept;
 
-std::ostream& operator<<(std::ostream& os, const BlackHairedGirl g) noexcept;
-std::ostream& operator<<(std::ostream& os, const BlondeGirl g) noexcept;
-std::ostream& operator<<(std::ostream& os, const RedHairedGirl g) noexcept;
 
 } //~namespace koer
 } //~namespace ribi
