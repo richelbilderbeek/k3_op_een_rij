@@ -8,6 +8,7 @@ and one of
 ![K3-Op-Een-Rij game version 9.0](screenshots/K3OpEenRij_9_0.png)
 
 - [Play the game in your browser](play.md)
+- [Play the game at itch.io](https://richelbilderbeek.itch.io/k3-op-een-rij)
 - [Screenshots](screenshots/README.md)
 - [About](about.md)
 - [Building](build.md)
