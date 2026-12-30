@@ -36,6 +36,11 @@ These three combined feel good enough.
 
 The photos are not covered by the license of the code of the game.
 
+## Where does the music come from?
+
+The music of the desktop version is generated
+by Richèl Bilderbeek with Google Gemini.
+
 ## Why the male images?
 
 Because gender equality.

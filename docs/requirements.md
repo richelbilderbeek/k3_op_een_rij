@@ -62,52 +62,52 @@ The requirements of these requirements.
 | R4.9 | The FAQ shows the name of each singer | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L860) |
 | R4.10 | The photos are used with care: the creator has contacted Studio 100, the company behind K3, but never got a reply, the photos are too small (50 x 50 pixels) to be useful in other contexts, and the game is free. [The FAQ](faq.md#may-these-photos-be-used) describes this | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L870) |
 | R4.11 | The desktop version plays music, again and again. The browser version is silent | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L891) |
-| R4.12 | The README describes where the music comes from | To do | [1](https://github.com/richelbilderbeek/k3_op_een_rij/issues/16) |
+| R4.12 | The music is AI generated, as the README describes | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L902), [2](https://github.com/richelbilderbeek/k3_op_een_rij/issues/16) |
 
 ## 5. Technical
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R5.1 | The code is at <https://github.com/richelbilderbeek/k3_op_een_rij> | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L902) |
-| R5.2 | Written in C++17 | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L908) |
-| R5.3 | The game uses Qt 6 | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L914) |
-| R5.4 | The game is free software, with the GPL 3.0 license | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L921) |
-| R5.5 | K3-Op-Een-Rij has a 100% code coverage | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L928) |
-| R5.6 | Each requirement that can be tested by code, must be tested by code. Such requirements provide proof by a direct link to the test with which the requirement is tested | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L947) |
+| R5.1 | The code is at <https://github.com/richelbilderbeek/k3_op_een_rij> | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L909) |
+| R5.2 | Written in C++17 | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L915) |
+| R5.3 | The game uses Qt 6 | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L921) |
+| R5.4 | The game is free software, with the GPL 3.0 license | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L928) |
+| R5.5 | K3-Op-Een-Rij has a 100% code coverage | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L935) |
+| R5.6 | Each requirement that can be tested by code, must be tested by code. Such requirements provide proof by a direct link to the test with which the requirement is tested | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L954) |
 
 ## 6. Platforms and release
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R6.1 | The game is cross-platform: it runs on Linux and Windows | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L961) |
-| R6.2 | The Windows version can be downloaded and runs without installing Qt | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L968) |
-| R6.3 | The game can be played in a web browser | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L975) |
-| R6.4 | The game can be played on [itch.io](https://richelbilderbeek.itch.io/k3-op-een-rij) | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L982) |
-| R6.5 | Every change to the game is uploaded to itch.io automatically | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L988) |
-| R6.6 | The game can be downloaded as a Debian package, for Debian 13 and Ubuntu 24.04 or newer | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L995) |
+| R6.1 | The game is cross-platform: it runs on Linux and Windows | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L968) |
+| R6.2 | The Windows version can be downloaded and runs without installing Qt | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L975) |
+| R6.3 | The game can be played in a web browser | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L982) |
+| R6.4 | The game can be played on [itch.io](https://richelbilderbeek.itch.io/k3-op-een-rij) | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L989) |
+| R6.5 | Every change to the game is uploaded to itch.io automatically | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L995) |
+| R6.6 | The game can be downloaded as a Debian package, for Debian 13 and Ubuntu 24.04 or newer | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1002) |
 
 ## 7. Continuous integration
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R7.1 | A CI script checks that the game builds and that its tests pass | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1003) |
-| R7.2 | A CI script checks that the code coverage is 100% | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1010) |
-| R7.3 | A CI script checks that the desktop versions start and keep running | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1016) |
-| R7.4 | A CI script checks that the browser version works, by playing it in a browser | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1022) |
-| R7.5 | A CI script checks the style of all Markdown files | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1028) |
-| R7.6 | A CI script checks the spelling of all Markdown files | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1034) |
-| R7.7 | A CI script checks for broken links | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1040) |
-| R7.8 | A CI script checks that the Debian package installs, runs and uninstalls on clean Debian and Ubuntu systems | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1046) |
+| R7.1 | A CI script checks that the game builds and that its tests pass | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1010) |
+| R7.2 | A CI script checks that the code coverage is 100% | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1017) |
+| R7.3 | A CI script checks that the desktop versions start and keep running | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1023) |
+| R7.4 | A CI script checks that the browser version works, by playing it in a browser | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1029) |
+| R7.5 | A CI script checks the style of all Markdown files | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1035) |
+| R7.6 | A CI script checks the spelling of all Markdown files | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1041) |
+| R7.7 | A CI script checks for broken links | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1047) |
+| R7.8 | A CI script checks that the Debian package installs, runs and uninstalls on clean Debian and Ubuntu systems | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1053) |
 
 ## 8. Website
 
 | ID | Requirement | Status | Proof |
 | ---- | ------------- | -------- | ------- |
-| R8.1 | There is a Zensical website about the game, that is updated by a CI script | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1057) |
-| R8.2 | The 'Play' page has the game, playable in the browser | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1064) |
-| R8.3 | The 'Devlog' page has the posts of the devlog on itch.io, newest first | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1071) |
-| R8.4 | The visitors of each page are counted with GoatCounter, without using cookies | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1079) |
-| R8.5 | The website has a page called 'Screenshots', which shows screenshots of new features in later releases | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1086), [2](screenshots/K3OpEenRij_10_2.png) |
-| R8.6 | The website of the game matches the theme of the game and uses in-game sprites as elements of that theme | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1103), [2](screenshots/website.png) |
+| R8.1 | There is a Zensical website about the game, that is updated by a CI script | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1064) |
+| R8.2 | The 'Play' page has the game, playable in the browser | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1071) |
+| R8.3 | The 'Devlog' page has the posts of the devlog on itch.io, newest first | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1078) |
+| R8.4 | The visitors of each page are counted with GoatCounter, without using cookies | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1086) |
+| R8.5 | The website has a page called 'Screenshots', which shows screenshots of new features in later releases | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1093), [2](screenshots/K3OpEenRij_10_2.png) |
+| R8.6 | The website of the game matches the theme of the game and uses in-game sprites as elements of that theme | Done | [1](https://github.com/richelbilderbeek/k3_op_een_rij/blob/main/k3_op_een_rij_test.cpp#L1110), [2](screenshots/website.png) |
 
 <!-- markdownlint-enable MD013 -->

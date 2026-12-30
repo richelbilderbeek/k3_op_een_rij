@@ -16,9 +16,9 @@ License: no-license-obtained
  and the game is free.
 
 Files: bubblegum-pop.m4a
-Copyright: The maker of the music
-License: not-described-yet
- See https://github.com/richelbilderbeek/k3_op_een_rij/issues/16
+Copyright: 2026 Richèl Bilderbeek
+License: GPL-3
+Comment: The music is generated with Google Gemini
 
 License: GPL-3
  This program is free software: you can redistribute it and/or modify
