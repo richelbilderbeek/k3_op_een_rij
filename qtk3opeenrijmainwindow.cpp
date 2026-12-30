@@ -1,6 +1,7 @@
 #include "qtk3opeenrijmainwindow.h"
 
 #include <cassert>
+#include <memory>
 
 #include <QApplication>
 #include <QGridLayout>
@@ -40,7 +41,7 @@ QPushButton:pressed { background-color: #ddd; }
 
 QLabel * CreateImageLabel(const QString& filename)
 {
-  QLabel * const label = new QLabel;
+  QLabel * const label = std::make_unique<QLabel>().release();
   label->setPixmap(QPixmap(filename));
   label->setAlignment(Qt::AlignCenter);
   return label;
@@ -48,7 +49,7 @@ QLabel * CreateImageLabel(const QString& filename)
 
 QLabel * CreateTextLabel(const QString& text, const Qt::Alignment alignment = Qt::AlignLeft)
 {
-  QLabel * const label = new QLabel(text);
+  QLabel * const label = std::make_unique<QLabel>(text).release();
   label->setAlignment(alignment);
   label->setWordWrap(true);
   return label;
@@ -57,8 +58,8 @@ QLabel * CreateTextLabel(const QString& text, const Qt::Alignment alignment = Qt
 ///Put a page in the center, so it looks good in a big browser window too
 QWidget * Centered(QWidget * const content)
 {
-  QWidget * const page = new QWidget;
-  QGridLayout * const layout = new QGridLayout(page);
+  QWidget * const page = std::make_unique<QWidget>().release();
+  QGridLayout * const layout = std::make_unique<QGridLayout>(page).release();
   layout->addWidget(content, 0, 0, Qt::AlignCenter);
   return page;
 }
@@ -85,7 +86,7 @@ struct FittingScrollArea : public QScrollArea
 
 ribi::koer::QtK3OpEenRijMainWindow::QtK3OpEenRijMainWindow(QWidget *parent)
   : QWidget(parent),
-    m_stack{new QStackedWidget},
+    m_stack{std::make_unique<QStackedWidget>().release()},
     m_menu_page{nullptr},
     m_instructions_page{nullptr},
     m_about_page{nullptr},
@@ -103,7 +104,7 @@ ribi::koer::QtK3OpEenRijMainWindow::QtK3OpEenRijMainWindow(QWidget *parent)
   setObjectName("main");
   setAttribute(Qt::WA_StyledBackground);
   setStyleSheet(style_sheet);
-  setWindowTitle("K3 Op Een Rij");
+  setWindowTitle("K3-Op-Een-Rij");
 
   m_menu_page = CreateMenuPage();
   m_instructions_page = CreateInstructionsPage();
@@ -115,7 +116,7 @@ ribi::koer::QtK3OpEenRijMainWindow::QtK3OpEenRijMainWindow(QWidget *parent)
     m_stack->addWidget(page);
   }
 
-  QVBoxLayout * const layout = new QVBoxLayout(this);
+  QVBoxLayout * const layout = std::make_unique<QVBoxLayout>(this).release();
   layout->setContentsMargins(0, 0, 0, 0);
   layout->addWidget(m_stack);
 
@@ -124,26 +125,26 @@ ribi::koer::QtK3OpEenRijMainWindow::QtK3OpEenRijMainWindow(QWidget *parent)
 
 QWidget * ribi::koer::QtK3OpEenRijMainWindow::CreateMenuPage()
 {
-  QWidget * const content = new QWidget;
-  QHBoxLayout * const layout = new QHBoxLayout(content);
+  QWidget * const content = std::make_unique<QWidget>().release();
+  QHBoxLayout * const layout = std::make_unique<QHBoxLayout>(content).release();
 
-  QVBoxLayout * const buttons = new QVBoxLayout;
-  QPushButton * const button_start = new QPushButton("&Begin spel");
-  QPushButton * const button_instructions = new QPushButton("&Handleiding");
-  QPushButton * const button_about = new QPushButton("&Over");
+  QVBoxLayout * const buttons = std::make_unique<QVBoxLayout>().release();
+  QPushButton * const button_start = std::make_unique<QPushButton>("&Begin spel").release();
+  QPushButton * const button_instructions = std::make_unique<QPushButton>("&Handleiding").release();
+  QPushButton * const button_about = std::make_unique<QPushButton>("&Over").release();
   button_start->setObjectName("button_start");
   buttons->addWidget(button_start);
   buttons->addWidget(button_instructions);
   buttons->addWidget(button_about);
   #ifndef Q_OS_WASM
   //A web page cannot be quit
-  QPushButton * const button_quit = new QPushButton("&Stoppen");
+  QPushButton * const button_quit = std::make_unique<QPushButton>("&Stoppen").release();
   buttons->addWidget(button_quit);
   connect(button_quit, &QPushButton::clicked, this, &QWidget::close);
   #endif
   layout->addLayout(buttons);
 
-  m_select = new QtK3OpEenRijSelectPlayerWidget;
+  m_select = std::make_unique<QtK3OpEenRijSelectPlayerWidget>().release();
   layout->addWidget(m_select, 0, Qt::AlignTop);
 
   connect(button_start, &QPushButton::clicked, this, &QtK3OpEenRijMainWindow::StartGame);
@@ -154,9 +155,9 @@ QWidget * ribi::koer::QtK3OpEenRijMainWindow::CreateMenuPage()
 
 QWidget * ribi::koer::QtK3OpEenRijMainWindow::CreateInstructionsPage()
 {
-  QWidget * const content = new QWidget;
-  QGridLayout * const layout = new QGridLayout(content);
-  layout->addWidget(CreateTextLabel("Bij K3 Op Een Rij moet je drie op een rij krijgen, op een rechte lijn:"), 0, 0, 1, 3);
+  QWidget * const content = std::make_unique<QWidget>().release();
+  QGridLayout * const layout = std::make_unique<QGridLayout>(content).release();
+  layout->addWidget(CreateTextLabel("Bij K3-Op-Een-Rij moet je drie op een rij krijgen, op een rechte lijn:"), 0, 0, 1, 3);
   layout->addWidget(CreateTextLabel("Goed", Qt::AlignCenter), 1, 0);
   layout->addWidget(CreateTextLabel("Goed", Qt::AlignCenter), 1, 1);
   layout->addWidget(CreateTextLabel("Fout", Qt::AlignCenter), 1, 2);
@@ -168,7 +169,7 @@ QWidget * ribi::koer::QtK3OpEenRijMainWindow::CreateInstructionsPage()
     "Klik op de computer om haar door de computer te laten spelen. "
     "Om bijvoorbeeld met Kathleen te spelen, klik op Josje:"), 3, 0, 1, 3);
   {
-    QHBoxLayout * const choose = new QHBoxLayout;
+    QHBoxLayout * const choose = std::make_unique<QHBoxLayout>().release();
     choose->addStretch();
     choose->addWidget(CreateImageLabel(":/images/K3OpEenRijKiesJosje.png"));
     choose->addWidget(CreateTextLabel("→", Qt::AlignCenter));
@@ -177,20 +178,20 @@ QWidget * ribi::koer::QtK3OpEenRijMainWindow::CreateInstructionsPage()
     layout->addLayout(choose, 4, 0, 1, 3);
   }
 
-  QPushButton * const button_back = new QPushButton("&Terug");
+  QPushButton * const button_back = std::make_unique<QPushButton>("&Terug").release();
   connect(button_back, &QPushButton::clicked, this, [this]() { ShowPage(m_menu_page); });
   layout->addWidget(button_back, 5, 0, 1, 3, Qt::AlignCenter);
 
   content->setFixedWidth(800);
   //The instructions are higher than the web version's screen
-  return new FittingScrollArea(content);
+  return std::make_unique<FittingScrollArea>(content).release();
 }
 
 QWidget * ribi::koer::QtK3OpEenRijMainWindow::CreateAboutPage()
 {
-  QWidget * const content = new QWidget;
-  QVBoxLayout * const layout = new QVBoxLayout(content);
-  QLabel * const title = CreateTextLabel("K3 Op Een Rij " + GetVersion(), Qt::AlignCenter);
+  QWidget * const content = std::make_unique<QWidget>().release();
+  QVBoxLayout * const layout = std::make_unique<QVBoxLayout>(content).release();
+  QLabel * const title = CreateTextLabel("K3-Op-Een-Rij " + GetVersion(), Qt::AlignCenter);
   title->setObjectName("title");
   layout->addWidget(title);
   QLabel * const about = CreateTextLabel(
@@ -198,7 +199,8 @@ QWidget * ribi::koer::QtK3OpEenRijMainWindow::CreateAboutPage()
     "door Richèl Bilderbeek, 2007-2026<br/>"
     "<a href=\"http://richelbilderbeek.github.io/k3_op_een_rij/\">"
     "http://richelbilderbeek.github.io/k3_op_een_rij/</a><br/>"
-    "Met dank aan Mark Wiering voor zijn uitstekende bug reports",
+    "Met dank aan Mark Wiering voor zijn uitstekende bug reports<br/>"
+    "Licentie van de code: GPL 3.0. Het spel is gratis",
     Qt::AlignCenter
   );
   about->setOpenExternalLinks(true);
@@ -206,30 +208,30 @@ QWidget * ribi::koer::QtK3OpEenRijMainWindow::CreateAboutPage()
   QLabel * const history = CreateTextLabel(GetVersionHistory().join("<br/>"));
   history->setStyleSheet("font-size: 12px;");
   layout->addWidget(history);
-  QPushButton * const button_back = new QPushButton("&Terug");
+  QPushButton * const button_back = std::make_unique<QPushButton>("&Terug").release();
   connect(button_back, &QPushButton::clicked, this, [this]() { ShowPage(m_menu_page); });
   layout->addWidget(button_back, 0, Qt::AlignCenter);
   content->setFixedWidth(700);
 
-  return new FittingScrollArea(content);
+  return std::make_unique<FittingScrollArea>(content).release();
 }
 
 QWidget * ribi::koer::QtK3OpEenRijMainWindow::CreateGamePage()
 {
-  QWidget * const content = new QWidget;
-  QVBoxLayout * const layout = new QVBoxLayout(content);
-  m_board_holder = new QVBoxLayout;
+  QWidget * const content = std::make_unique<QWidget>().release();
+  QVBoxLayout * const layout = std::make_unique<QVBoxLayout>(content).release();
+  m_board_holder = std::make_unique<QVBoxLayout>().release();
   layout->addLayout(m_board_holder, 1); //The board gets all space left
 
-  QHBoxLayout * const bottom = new QHBoxLayout;
+  QHBoxLayout * const bottom = std::make_unique<QHBoxLayout>().release();
   for (QLabel *& label: m_player_labels)
   {
-    label = new QLabel;
+    label = std::make_unique<QLabel>().release();
     label->setFixedSize(QtK3OpEenRijBoardWidget::sprite_size, QtK3OpEenRijBoardWidget::sprite_size);
     bottom->addWidget(label);
   }
   bottom->addStretch();
-  QPushButton * const button_quit = new QPushButton("&Stoppen");
+  QPushButton * const button_quit = std::make_unique<QPushButton>("&Stoppen").release();
   connect(button_quit, &QPushButton::clicked, this, &QtK3OpEenRijMainWindow::StopGame);
   bottom->addWidget(button_quit);
   layout->addLayout(bottom);
@@ -239,15 +241,15 @@ QWidget * ribi::koer::QtK3OpEenRijMainWindow::CreateGamePage()
 
 QWidget * ribi::koer::QtK3OpEenRijMainWindow::CreateWinnerPage()
 {
-  QWidget * const content = new QWidget;
-  QVBoxLayout * const layout = new QVBoxLayout(content);
+  QWidget * const content = std::make_unique<QWidget>().release();
+  QVBoxLayout * const layout = std::make_unique<QVBoxLayout>(content).release();
   m_winner_text = CreateTextLabel("Winnaar", Qt::AlignCenter);
   m_winner_text->setObjectName("title");
   layout->addWidget(m_winner_text);
-  m_winner_image = new QLabel;
+  m_winner_image = std::make_unique<QLabel>().release();
   m_winner_image->setAlignment(Qt::AlignCenter);
   layout->addWidget(m_winner_image);
-  QPushButton * const button_ok = new QPushButton("&OK");
+  QPushButton * const button_ok = std::make_unique<QPushButton>("&OK").release();
   connect(button_ok, &QPushButton::clicked, this, [this]() { ShowPage(m_menu_page); });
   layout->addWidget(button_ok, 0, Qt::AlignCenter);
   return Centered(content);
@@ -255,24 +257,25 @@ QWidget * ribi::koer::QtK3OpEenRijMainWindow::CreateWinnerPage()
 
 QString ribi::koer::QtK3OpEenRijMainWindow::GetVersion()
 {
-  return "10.1";
+  return "10.2";
 }
 
 QStringList ribi::koer::QtK3OpEenRijMainWindow::GetVersionHistory()
 {
-  return {
-    "2007-01-03: version 3.0: initial C++ Builder verion",
-    "2009-12-31: version 4.0: replaced Kathleen by Josje, game arena always visible, made screens smaller, removed useless JPEGs",
-    "2013-08-06: version 5.0: port to Qt Creator",
-    "2013-08-06: version 5.1: allow selection of both Kathleen and Josje",
-    "2013-08-09: version 6.0: implemented suggestions and bugfixes from Mark Wiering's report",
-    "2014-01-23: version 6.1: added command line demo",
-    "2014-01-30: version 6.2: added extra command line option to display the artists",
-    "2015-06-09: version 6.3: show how to choose Kathleen in the menu screen, clean up files when program closes",
-    "2015-11-14: version 7.0: moved to own GitHub, added pictures of new K3",
-    "2026-11-08: version 10.0: port to Qt6, added WebAssembly version, no external dependencies",
-    "2026-11-08: version 10.1: added Julia"
-  };
+  return QString(
+    "2007-01-03: version 3.0: initial C++ Builder verion\n"
+    "2009-12-31: version 4.0: replaced Kathleen by Josje, game arena always visible, made screens smaller, removed useless JPEGs\n"
+    "2013-08-06: version 5.0: port to Qt Creator\n"
+    "2013-08-06: version 5.1: allow selection of both Kathleen and Josje\n"
+    "2013-08-09: version 6.0: implemented suggestions and bugfixes from Mark Wiering's report\n"
+    "2014-01-23: version 6.1: added command line demo\n"
+    "2014-01-30: version 6.2: added extra command line option to display the artists\n"
+    "2015-06-09: version 6.3: show how to choose Kathleen in the menu screen, clean up files when program closes\n"
+    "2015-11-14: version 7.0: moved to own GitHub, added pictures of new K3\n"
+    "2026-11-08: version 10.0: port to Qt6, added WebAssembly version, no external dependencies\n"
+    "2026-11-08: version 10.1: added Julia\n"
+    "2026-12-30: version 10.2: smarter computers, about the photos"
+  ).split('\n');
 }
 
 void ribi::koer::QtK3OpEenRijMainWindow::OnMoveDone()
@@ -316,20 +319,11 @@ void ribi::koer::QtK3OpEenRijMainWindow::ShowPage(QWidget * const page)
 
 void ribi::koer::QtK3OpEenRijMainWindow::ShowWinner(const con3::Winner winner)
 {
-  switch (winner)
-  {
-    case con3::Winner::player1:
-    case con3::Winner::player2:
-    case con3::Winner::player3:
-      m_winner_text->setText("Winnaar");
-      m_winner_image->setPixmap(QPixmap(m_player_filenames[static_cast<int>(winner) - 1]));
-      break;
-    case con3::Winner::draw:
-    case con3::Winner::no_winner:
-      m_winner_text->setText("Gelijkspel");
-      m_winner_image->setPixmap(QPixmap(QtK3OpEenRijResources::GetEmptyFilename()));
-      break;
-  }
+  const bool is_draw{winner == con3::Winner::draw};
+  m_winner_text->setText(is_draw ? "Gelijkspel" : "Winnaar");
+  m_winner_image->setPixmap(QPixmap(
+    is_draw ? QtK3OpEenRijResources::GetEmptyFilename() : m_player_filenames[static_cast<int>(winner) - 1]
+  ));
   StopGame();
   ShowPage(m_winner_page);
 }
@@ -341,8 +335,8 @@ void ribi::koer::QtK3OpEenRijMainWindow::StartGame()
     true, m_select->GetBlack(), m_select->GetBlond(), m_select->GetRed());
   m_player_grey_filenames = QtK3OpEenRijResources::GetPlayerFilenames(
     false, m_select->GetBlack(), m_select->GetBlond(), m_select->GetRed());
-  m_board = new QtK3OpEenRijBoardWidget(
-    m_player_filenames, m_select->GetIsPlayerHuman(), n_cols, n_rows);
+  m_board = std::make_unique<QtK3OpEenRijBoardWidget>(
+    m_player_filenames, m_select->GetIsPlayerHuman(), n_cols, n_rows).release();
   m_board_holder->addWidget(m_board, 1);
   connect(m_board, &QtK3OpEenRijBoardWidget::moveDone, this, &QtK3OpEenRijMainWindow::OnMoveDone);
   ShowPage(m_game_page);

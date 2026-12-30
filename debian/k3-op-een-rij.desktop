@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=K3-Op-Een-Rij
+GenericName=K3-themed tic-tac-toe-like game
+Comment=Get three of the same singer in a row
+Exec=/usr/games/k3_op_een_rij
+Icon=k3-op-een-rij
+Terminal=false
+Categories=Game;BoardGame;
+Keywords=K3;tic-tac-toe;three;row;

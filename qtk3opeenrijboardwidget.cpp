@@ -8,6 +8,17 @@
 
 #include "qtk3opeenrijresources.h"
 
+namespace {
+
+std::vector<QPixmap> read_pixmaps(const std::array<QString, 3>& filenames)
+{
+  std::vector<QPixmap> pixmaps;
+  for (const QString& filename: filenames) pixmaps.push_back(QPixmap(filename));
+  return pixmaps;
+}
+
+} //~namespace
+
 ribi::koer::QtK3OpEenRijBoardWidget::QtK3OpEenRijBoardWidget(
   const std::array<QString, 3>& player_filenames,
   const std::bitset<3>& is_player_human,
@@ -17,11 +28,7 @@ ribi::koer::QtK3OpEenRijBoardWidget::QtK3OpEenRijBoardWidget(
   : QWidget(parent),
     m_game(n_cols, n_rows),
     m_is_player_human{is_player_human},
-    m_players{
-      QPixmap(player_filenames[0]),
-      QPixmap(player_filenames[1]),
-      QPixmap(player_filenames[2])
-    },
+    m_players{read_pixmaps(player_filenames)},
     m_empty(QtK3OpEenRijResources::GetEmptyFilename())
 {
   //The board scales to the space available
@@ -54,7 +61,7 @@ void ribi::koer::QtK3OpEenRijBoardWidget::mousePressEvent(QMouseEvent * e)
   const int y = pos.y() / GetSquareSize();
   if (!m_game.CanDoMove(x, y)) return;
 
-  m_game.DoMove(x, y);
+  m_game.DoMove({x, y});
   update();
   emit moveDone();
 }

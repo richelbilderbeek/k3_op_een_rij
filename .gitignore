@@ -49,3 +49,16 @@ moc_*
 wordlist.dic
 .cache/
 itch_build
+/docs/k3_op_een_rij.deb
+
+# Generated when building the Debian package
+/debian/.debhelper/
+/debian/k3-op-een-rij/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/*.substvars
+*.gcda
+*.gcno
+/k3_op_een_rij
+/k3_op_een_rij_test
+/docs/k3_op_een_rij_windows.zip

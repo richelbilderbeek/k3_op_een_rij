@@ -1,8 +1,10 @@
-# K3 Op Een Rij, a K3-themed connect-three game
+# K3-Op-Een-Rij, a K3-themed connect-three game
 #
 # Desktop:     qmake6 && make
 # WebAssembly: <Qt for WebAssembly>/bin/qmake && make
 #              produces k3_op_een_rij.html, .js and .wasm
+
+lessThan(QT_MAJOR_VERSION, 6): error("K3-Op-Een-Rij needs Qt 6")
 
 QT += core gui widgets
 CONFIG += c++17

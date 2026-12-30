@@ -4,7 +4,7 @@
 namespace ribi {
 namespace con3 {
 
-enum class Winner { no_winner = 0, player1 = 1, player2 = 2, player3 = 3, draw = 4 };
+enum class Winner { no_winner, player1, player2, player3, draw };
 
 } //~namespace con3
 } //~namespace ribi

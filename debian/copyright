@@ -1,0 +1,35 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: K3-Op-Een-Rij
+Source: https://github.com/richelbilderbeek/k3_op_een_rij
+
+Files: *
+Copyright: 2007-2026 Richèl Bilderbeek
+License: GPL-3
+
+Files: K3OpEenRij[A-Z]*.png docs/K3OpEenRij[A-Z]*.png docs/screenshots/*
+Copyright: The makers of the photos and Studio 100 (the company behind K3)
+License: no-license-obtained
+ The photos of the singers are not covered by the license of the game.
+ .
+ The creator of the game has contacted Studio 100, but never got a reply.
+ The photos are too small (50 x 50 pixels) to be useful in other contexts
+ and the game is free.
+
+Files: bubblegum-pop.m4a
+Copyright: The maker of the music
+License: not-described-yet
+ See https://github.com/richelbilderbeek/k3_op_een_rij/issues/16
+
+License: GPL-3
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License version 3,
+ as published by the Free Software Foundation.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the full text of the GNU General Public
+ License version 3 can be found in the file
+ `/usr/share/common-licenses/GPL-3'.

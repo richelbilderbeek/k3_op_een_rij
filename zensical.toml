@@ -9,18 +9,26 @@ extra_javascript = [
   "javascripts/goatcounter.js",
 ]
 
+# The theme of the website matches the theme of the game
+extra_css = [
+  "stylesheets/k3_op_een_rij.css",
+]
+
 nav = [
   { "Start" = "README.md"},
-  "screenshots/README.md",
-  "faq.md",
   "play.md",
+  "faq.md",
+  "about.md",
+  { "Screenshots" = "screenshots.md" },
+  { "Requirements" = "requirements.md" },
+  "build.md",
   { "Devlog" = "devlog.md" },
 ]
 
 [project.theme]
 # https://zensical.org/docs/setup/basics/?h=theme#theme-variant
 variant = "classic"
-palette.primary = "pink"
+palette.primary = "custom"
 
 favicon = "k3_op_een_rij_icon.png"
 logo = "k3_op_een_rij_icon.png"

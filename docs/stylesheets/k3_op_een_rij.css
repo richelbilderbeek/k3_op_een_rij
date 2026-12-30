@@ -1,0 +1,85 @@
+/* The theme of the website matches the theme of the game:
+   its gradient, the pink of K3 and the singers */
+
+:root {
+  --md-primary-fg-color: #ED76AC;
+  --md-primary-fg-color--light: #f7b6d3;
+  --md-primary-fg-color--dark: #c2477f;
+  --md-primary-bg-color: #000;
+  --md-primary-bg-color--light: #000000b3;
+  --md-accent-fg-color: #a81e60;
+}
+
+/* The gradient of the game */
+.md-header,
+.md-footer {
+  background: linear-gradient(to bottom right, #bbf, #bbf 20%, #bfb 50%, #fbb 80%, #fbb);
+  color: #000;
+}
+
+.md-footer-meta {
+  background: transparent;
+}
+
+.md-footer__link,
+.md-footer__direction,
+.md-footer-meta.md-typeset a,
+.md-copyright,
+.md-copyright a,
+.md-copyright__highlight {
+  color: #000 !important;
+}
+
+.md-nav__item .md-nav__link--active,
+.md-nav__link:is(:focus, :hover),
+.md-content__inner.md-typeset a:not(.headerlink):not(.md-content__button) {
+  color: #a81e60;
+}
+
+.md-content__inner.md-typeset a:not(.headerlink):not(.md-content__button):hover {
+  color: #00a;
+}
+
+/* The title follows the current members of K3 */
+.md-typeset h1 {
+  position: relative;
+  color: #c2477f;
+  font-weight: bold;
+  min-height: 2.5rem;
+  padding: 0.4rem 0 0 8.2rem;
+}
+
+.md-typeset h1::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 7.5rem;
+  height: 2.5rem;
+  background:
+    url("../K3OpEenRijHanne.png") 0 0 / 2.5rem 2.5rem no-repeat,
+    url("../K3OpEenRijMarthe.png") 2.5rem 0 / 2.5rem 2.5rem no-repeat,
+    url("../K3OpEenRijJulia.png") 5rem 0 / 2.5rem 2.5rem no-repeat;
+}
+
+.md-typeset h2 {
+  border-bottom: 0.15rem solid #ED76AC;
+}
+
+/* The bullets of a list have the colors of the players, in their order */
+.md-typeset ul:not([class]) > li::marker {
+  color: #f00;
+}
+
+.md-typeset ul:not([class]) > li:nth-child(3n + 2)::marker {
+  color: #00f;
+}
+
+.md-typeset ul:not([class]) > li:nth-child(3n)::marker {
+  color: #0c0;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: #ED76AC;
+  color: #000;
+}

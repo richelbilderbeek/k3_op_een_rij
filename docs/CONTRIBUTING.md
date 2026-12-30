@@ -41,20 +41,20 @@ Pull Requests should follow the same guidelines as 'Submitting code'.
 
 ## Branching policy
 
-* The `master` branch should always build successfully
-* The `development` branch is for developers
+* The `main` branch should always build successfully
+* The `develop` branch is for developers
 
 ## git usage
 
 To get started working on K3-Op-Een-Rij do:
 
 ```bash
-git clone https://github.com/richelbilderbeek/K3OpEenRij
+git clone https://github.com/richelbilderbeek/k3_op_een_rij
 ```
 
 Development is done on the `develop` branch.
 To download and checkout the `develop` branch,
-first go into the `K3OpEenRij` folder (`cd K3OpEenRij`), then do:
+first go into the `k3_op_een_rij` folder (`cd k3_op_een_rij`), then do:
 
 ```bash
 git checkout -b develop origin/develop

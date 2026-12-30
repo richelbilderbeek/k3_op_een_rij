@@ -1,0 +1,21 @@
+Source: k3-op-een-rij
+Section: games
+Priority: optional
+Maintainer: Richèl Bilderbeek <richel@richelbilderbeek.nl>
+Build-Depends: debhelper-compat (= 13), qt6-base-dev, qt6-multimedia-dev
+Standards-Version: 4.6.2
+Homepage: https://richelbilderbeek.github.io/k3_op_een_rij/
+Vcs-Git: https://github.com/richelbilderbeek/k3_op_een_rij.git
+Vcs-Browser: https://github.com/richelbilderbeek/k3_op_een_rij
+Rules-Requires-Root: no
+
+Package: k3-op-een-rij
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: qt6-qpa-plugins, qt6-wayland
+Description: K3-themed tic-tac-toe-like game
+ A game for one, two or three players, in which the goal is to get
+ three of the same singer in a row, horizontally or vertically.
+ .
+ The game is a tribute to the Flemish girl band K3 and is in Dutch.
+ The computer can play too.

@@ -28,9 +28,12 @@ void ribi::koer::QtK3OpEenRijSelectPlayerWidget::mousePressEvent(QMouseEvent * e
   const bool was_human = m_is_player_human[row_index];
   const bool is_human = col_index == 0;
   m_is_player_human[row_index] = is_human;
-  if (row_index == 0 && is_human && was_human) m_red = GetNext(m_red);
-  if (row_index == 1 && is_human && was_human) m_black = GetNext(m_black);
-  if (row_index == 2 && is_human && was_human) m_blond = GetNext(m_blond);
+  if (is_human && was_human)
+  {
+    if (row_index == 0) m_red = GetNext(m_red);
+    else if (row_index == 1) m_black = GetNext(m_black);
+    else m_blond = GetNext(m_blond);
+  }
   update();
 }
 

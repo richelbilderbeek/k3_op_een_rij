@@ -1,4 +1,7 @@
-# Tests of K3 Op Een Rij
+# Tests of K3-Op-Een-Rij
+
+lessThan(QT_MAJOR_VERSION, 6): error("K3-Op-Een-Rij needs Qt 6")
+
 QT += core gui widgets testlib
 CONFIG += c++17
 
@@ -17,5 +20,12 @@ CONFIG(release, debug|release) {
 }
 
 include(k3_op_een_rij.pri)
+
+# The tests themselves do use exceptions
+CONFIG -= exceptions_off
+CONFIG += exceptions
+
+# The tests check that the music is part of the desktop version
+RESOURCES += k3_op_een_rij_music.qrc
 
 SOURCES += k3_op_een_rij_test.cpp

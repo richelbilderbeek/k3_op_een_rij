@@ -3,6 +3,7 @@
 
 #include <array>
 #include <bitset>
+#include <vector>
 
 #include <QPixmap>
 #include <QWidget>
@@ -51,7 +52,7 @@ protected:
 private:
   con3::Game m_game;
   const std::bitset<3> m_is_player_human;
-  const std::array<QPixmap, 3> m_players;
+  const std::vector<QPixmap> m_players;
   const QPixmap m_empty;
 
   const QPixmap& GetPixmap(const con3::Square square) const noexcept;

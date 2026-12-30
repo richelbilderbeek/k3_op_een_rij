@@ -107,3 +107,12 @@ VCL
 Wiering
 Devlog
 devlog
+GPL
+GoatCounter
+Begin
+Handleiding
+Over
+Stoppen
+spel
+README
+grey

@@ -38,11 +38,11 @@ std::array<QString, 3> ribi::koer::QtK3OpEenRijResources::GetPlayerFilenames(
   const BlondeGirl blond,
   const RedHairedGirl red)
 {
-  return {
-    GetPlayerFilename(is_human, red),
-    GetPlayerFilename(is_human, black),
-    GetPlayerFilename(is_human, blond)
-  };
+  std::array<QString, 3> filenames;
+  filenames[0] = GetPlayerFilename(is_human, red);
+  filenames[1] = GetPlayerFilename(is_human, black);
+  filenames[2] = GetPlayerFilename(is_human, blond);
+  return filenames;
 }
 
 QString ribi::koer::QtK3OpEenRijResources::GetComputerFilename(const int index)

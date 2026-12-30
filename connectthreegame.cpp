@@ -1,602 +1,156 @@
-
-
 #include "connectthreegame.h"
 
-#include <algorithm>
 #include <cassert>
 #include <cstdlib>
-#include <iterator>
+#include <functional>
 #include <iostream>
 
-#include "connectthreemove.h"
-
-ribi::con3::Game::Game(
-  const int n_cols,
-  const int n_rows
-) : m_area(n_cols, std::vector<Square>(n_rows,Square::empty)),
-    m_player(Player::player1)
+ribi::con3::Game::Game(const int n_cols, const int n_rows)
+  : m_area(n_cols, std::vector<Square>(n_rows, Square::empty)),
+    m_player{Player::player1}
 {
-  Restart();
-
-  assert(n_rows > 1); //Sure, a 2x2 board is useless, but should work
-  assert(n_cols > 1); //Sure, a 2x2 board is useless, but should work
-  assert(GetCols() == n_cols);
-  assert(GetRows() == n_rows);
+  assert(n_cols > 0);
+  assert(n_rows > 0);
 }
 
 bool ribi::con3::Game::CanDoMove(const int x, const int y) const noexcept
 {
-  return CanGetSquare(x,y)
-    && m_area[x][y] == Square::empty;
+  return IsSquare(x, y, Square::empty);
 }
 
-bool ribi::con3::Game::CanDoMove(const Move& p) const noexcept
+void ribi::con3::Game::DoMove(const Move& move) noexcept
 {
-  return CanDoMove(p.GetX(), p.GetY());
+  assert(CanDoMove(move.x, move.y));
+  m_area[move.x][move.y] = PlayerToSquare(m_player);
+  m_player = GetNextPlayer(m_player);
 }
 
-int ribi::con3::Game::CanGetSquare(const int x, const int y) const noexcept
+int ribi::con3::Game::GetCols() const noexcept
 {
-  return
-       x >= 0
-    && x <  GetCols()
-    && y >= 0
-    && y <  GetRows()
-  ;
+  return static_cast<int>(m_area.size());
 }
 
-void ribi::con3::Game::DoMove(const int x, const int y)
+int ribi::con3::Game::GetRows() const noexcept
 {
-  assert(CanDoMove(x,y));
-  m_area[x][y] = PlayerToSquare(m_player);
-  m_player = GetNextPlayer();
-}
-
-void ribi::con3::Game::DoMove(const Move& p) noexcept
-{
-  assert(CanDoMove(p));
-  DoMove(p.GetX(),p.GetY());
+  return static_cast<int>(m_area[0].size());
 }
 
 ribi::con3::Square ribi::con3::Game::GetSquare(const int x, const int y) const noexcept
 {
-  assert(CanGetSquare(x,y));
-  assert(!m_area.empty());
   assert(x >= 0);
-  assert(x < static_cast<int>(m_area.size()));
   assert(y >= 0);
-  assert(y < static_cast<int>(m_area[x].size()));
+  assert(x < GetCols());
+  assert(y < GetRows());
   return m_area[x][y];
 }
 
 ribi::con3::Winner ribi::con3::Game::GetWinner() const noexcept
 {
-  const int n_rows = GetRows();
-  for (int y=0; y!=n_rows; ++y)
+  bool is_full{true};
+  for (int y = 0; y != GetRows(); ++y)
   {
-    const int n_cols = GetCols();
-    for (int x=0; x!=n_cols; ++x)
+    for (int x = 0; x != GetCols(); ++x)
     {
-      if (m_area[x][y] == Square::empty) continue;
-      //Horizontal
-      if (x + 2 < n_cols
-        && m_area[x  ][y] == m_area[x+1][y]
-        && m_area[x+1][y] == m_area[x+2][y])
+      if (GetSquare(x, y) == Square::empty)
       {
-        return SquareToWinner(m_area[x][y]);
+        is_full = false;
       }
-      //Vertical
-      if (y + 2 < n_rows
-        && m_area[x][y  ] == m_area[x][y+1]
-        && m_area[x][y+1] == m_area[x][y+2])
+      else if (IsThree(x, y, GetSquare(x, y)))
       {
-        return SquareToWinner(m_area[x][y]);
+        return SquareToWinner(GetSquare(x, y));
       }
     }
   }
-  //Check for draw: if all
-  return IsDraw() ? Winner::draw : Winner::no_winner;
+  return is_full ? Winner::draw : Winner::no_winner;
 }
 
-ribi::con3::Move ribi::con3::Game::SuggestMove(
-  const std::bitset<3>& is_player_human
-) const
+bool ribi::con3::Game::IsAtDiagonal(const int x, const int y, const Square square) const noexcept
 {
-  //No exceptions are used to signal 'no move found':
-  //the WebAssembly version has exceptions disabled,
-  //where a throw would abort the program
-  const std::optional<Move> moves[] = {
-    CheckTwoHorizontalOwn(),
-    CheckTwoVerticalOwn(),
-    CheckTwoOther(is_player_human),
-    CheckTwoDiagonally(),
-    CheckOneOther(is_player_human)
+  const bool is_left{IsSquare(x - 1, y, square)};
+  const bool is_right{IsSquare(x + 1, y, square)};
+  const bool is_above{IsSquare(x, y - 1, square)};
+  const bool is_below{IsSquare(x, y + 1, square)};
+  return (is_left || is_right) && (is_above || is_below);
+}
+
+bool ribi::con3::Game::IsNextTo(const int x, const int y, const Square square) const noexcept
+{
+  return IsSquare(x - 1, y, square)
+    || IsSquare(x + 1, y, square)
+    || IsSquare(x, y - 1, square)
+    || IsSquare(x, y + 1, square);
+}
+
+bool ribi::con3::Game::IsSquare(const int x, const int y, const Square square) const noexcept
+{
+  return x >= 0
+    && y >= 0
+    && x < GetCols()
+    && y < GetRows()
+    && m_area[x][y] == square;
+}
+
+bool ribi::con3::Game::IsThree(const int x, const int y, const Square square) const noexcept
+{
+  //Count the same symbols to the left, to the right, above and below
+  const auto count = [this, x, y, square](const int dx, const int dy)
+  {
+    int n{0};
+    while (IsSquare(x + ((n + 1) * dx), y + ((n + 1) * dy), square)) ++n;
+    return n;
   };
-  for (const auto& m: moves)
-  {
-    if (m && CanDoMove(*m)) return *m;
-  }
-  return MakeRandomMove();
+  return count(-1, 0) + count(1, 0) >= 2
+    || count(0, -1) + count(0, 1) >= 2;
 }
 
-std::optional<ribi::con3::Move> ribi::con3::Game::CheckTwoHorizontalOwn() const
+ribi::con3::Move ribi::con3::Game::SuggestMove(const std::bitset<3>& is_player_human) const noexcept
 {
-  const int n_rows = GetRows();
-  for (int y=0; y!=n_rows; ++y)
-  {
-    const int n_cols = GetCols();
-    for (int x=0; x!=n_cols-1; ++x) //-1 to prevent out of range
-    {
-      //Two consequtive selfs
-      if (m_area[x][y] == PlayerToSquare(m_player) && m_area[x+1][y] == PlayerToSquare(m_player))
-      {
-        if (x >= 1)
-        {
-          if (m_area[x-1][y] == Square::empty)
-          {
-            const Move p ( Move(x-1,y,m_player) );
-            assert(CanDoMove(p));
-            return p;
-          }
-        }
-        if (x < n_cols-2 && m_area[x+2][y] == Square::empty)
-        {
-          const Move p ( Move(x+2,y,m_player) );
-          assert(CanDoMove(p));
-          return p;
-        }
-      }
-      //Perhaps a gap?
-      if (x < n_cols-2)
-      {
-        if (m_area[x][y] == PlayerToSquare(m_player) && m_area[x+1][y] == Square::empty && m_area[x+2][y] == PlayerToSquare(m_player))
-        {
-          const Move p ( Move(x+1,y,m_player) );
-          assert(CanDoMove(p));
-          return p;
-        }
-      }
-    }
-  }
-  return std::nullopt;
-}
+  assert(GetWinner() == Winner::no_winner);
 
-std::optional<ribi::con3::Move> ribi::con3::Game::CheckTwoVerticalOwn() const
-{
-  const int n_rows = GetRows();
-  assert(n_rows > 1);
-  for (int y=0; y!=n_rows-1; ++y) //-1 to prevent out of range
-  {
-    const int n_cols = GetCols();
-    assert(n_cols > 1);
-    for (int x=0; x!=n_cols; ++x)
-    {
-      //Two consequtive selfs?
-      if (m_area[x][y] == PlayerToSquare(m_player) && m_area[x][y+1] == PlayerToSquare(m_player))
-      {
-        if (y >= 1)
-        {
-          if (m_area[x][y-1] == Square::empty)
-          {
-            const Move p ( Move(x,y-1,m_player) );
-            assert(CanDoMove(p));
-            return p;
-          }
-        }
-        if (y < n_rows-2)
-        {
-          if (m_area[x][y+2] == Square::empty)
-          {
-            const Move p ( Move(x,y+2,m_player) );
-            assert(CanDoMove(p));
-            return p;
-          }
-        }
-      }
-      //Perhaps a gap?
-      if (y < n_rows-2)
-      {
-        if (m_area[x][y] == PlayerToSquare(m_player) && m_area[x][y+1] == Square::empty && m_area[x][y+2] == PlayerToSquare(m_player))
-        {
-          const Move p ( Move(x,y+1,m_player) );
-          assert(CanDoMove(p));
-          return p;
-        }
-      }
-    }
-  }
-  return std::nullopt;
-}
+  const Player next{GetNextPlayer(m_player)};
+  const Player last{GetNextPlayer(next)};
+  const Square me{PlayerToSquare(m_player)};
+  //The other players: humans come first, then the next player
+  const bool is_last_first{is_player_human[PlayerToIndex(last)] && !is_player_human[PlayerToIndex(next)]};
+  const Square first_other{PlayerToSquare(is_last_first ? last : next)};
+  const Square second_other{PlayerToSquare(is_last_first ? next : last)};
 
-std::optional<ribi::con3::Move> ribi::con3::Game::CheckTwoOther(const std::bitset<3>& is_player_human) const
-{
-  const auto moves(GetAllPossibleMoves());
+  using is_good_move = std::function<bool(int, int)>;
+  const std::vector<is_good_move> is_good_moves = {
+    [this, me](const int x, const int y) { return IsThree(x, y, me); },
+    [this, first_other](const int x, const int y) { return IsThree(x, y, first_other); },
+    [this, second_other](const int x, const int y) { return IsThree(x, y, second_other); },
+    [this, me](const int x, const int y) { return IsAtDiagonal(x, y, me); },
+    [this, first_other](const int x, const int y) { return IsNextTo(x, y, first_other); },
+    [this, second_other](const int x, const int y) { return IsNextTo(x, y, second_other); },
+    [](const int, const int) { return true; }
+  };
 
-  const int nMoves = moves.size();
-  if (nMoves==0)
-  {
-    return std::nullopt;
-  }
-
-  {
-    //Get anti-human moves
-    std::vector<Move> v;
-    for(const auto m: moves)
-    {
-      assert(CanDoMove(m));
-      //Player is human
-      if (IsPlayerHuman(m.GetPlayer(),is_player_human))
-      {
-        v.push_back(m);
-      }
-    }
-    //If there are anti-player moves, choose one at random
-    if (!v.empty())
-    {
-      const auto move = v[std::rand() % v.size()];
-      assert(CanDoMove(move));
-      return move;
-    }
-  }
-  {
-    //Get moves anti-next-player
-    const Player next_player_index = GetNextPlayer();
-    std::vector<Move> v;
-    for(const auto& move: moves)
-    {
-      assert(CanDoMove(move));
-      if (move.GetPlayer() == next_player_index)
-        v.push_back(move);
-    }
-    //If there are anti-next-player moves, choose one at random
-    if (!v.empty())
-    {
-      const auto move = v[std::rand() % v.size()];
-      assert(CanDoMove(move));
-      return move;
-    }
-  }
-  //Choose a move at random
-  {
-    const auto move = moves[std::rand() % moves.size()];
-    assert(CanDoMove(move));
-    return move;
-  }
-}
-
-std::vector<ribi::con3::Move>
-  ribi::con3::Game::GetAllPossibleMoves() const noexcept
-{
-  std::vector<Move> v(GetTwoHorizontalOtherMoves());
-  const std::vector<Move> w(GetTwoVerticalOtherMoves());
-  std::copy(w.begin(),w.end(),std::back_inserter(v));
-  return v;
-}
-
-std::vector<ribi::con3::Move> ribi::con3::Game::GetTwoHorizontalOtherMoves() const noexcept
-{
-  const int n_rows = GetRows();
+  //There always is a move, as the last one accepts all empty squares
   std::vector<Move> moves;
-  for (int y=0; y!=n_rows; ++y)
+  for (auto i = is_good_moves.begin(); moves.empty(); ++i)
   {
-    const int n_cols = GetCols();
-    for (int x=0; x!=n_cols-1; ++x) //-1 to prevent out of range
+    assert(i != is_good_moves.end());
+    for (int y = 0; y != GetRows(); ++y)
     {
-      //Check consequtive
-      if (m_area[x][y]!=Square::empty && m_area[x][y] == m_area[x+1][y])
+      for (int x = 0; x != GetCols(); ++x)
       {
-        //Check A X B
-        if (x > 0 && m_area[x-1][y] == Square::empty)
-        {
-          const Move m ( Move(x-1,y,SquareToPlayer(m_area[x][y])) );
-          assert(CanDoMove(m));
-          moves.push_back(m);
-        }
-        //Check X B C
-        if (x < n_cols-2 && m_area[x+2][y] == Square::empty)
-        {
-          const Move m ( Move(x+2,y,SquareToPlayer(m_area[x][y])) );
-          assert(CanDoMove(m));
-          moves.push_back(m);
-        }
-      }
-      //Check gap, also X B C
-      if (m_area[x][y] != Square::empty && x + 2 < n_cols && m_area[x+1][y] == Square::empty && m_area[x][y] == m_area[x+2][y])
-      {
-        const Move m ( Move(x+1,y,SquareToPlayer(m_area[x][y])) );
-        assert(CanDoMove(m));
-        moves.push_back(m);
-      }
-
-    }
-  }
-  return moves;
-}
-
-//A X B C (x is focus of for loop)
-std::vector<ribi::con3::Move>
-  ribi::con3::Game::GetTwoVerticalOtherMoves() const noexcept
-{
-  const int n_rows = GetRows();
-  std::vector<Move> v;
-
-  for (int y=0; y!=n_rows-1; ++y) //-1 to prevent out of range
-  {
-    const int n_cols = GetCols();
-    for (int x=0; x!=n_cols; ++x)
-    {
-      //Check consequtive
-      if (m_area[x][y] != Square::empty && m_area[x][y] == m_area[x][y+1])
-      {
-        //Check A X B
-        if (y > 0 && m_area[x][y-1] == Square::empty)
-        {
-          const Move m ( Move(x,y-1,SquareToPlayer(m_area[x][y])) );
-          assert(CanDoMove(m));
-          v.push_back(m);
-        }
-        //Check X B C
-        if (y < n_rows-2 && m_area[x][y+2] == Square::empty)
-        {
-          const Move m ( Move(x,y+2,SquareToPlayer(m_area[x][y])) );
-          assert(CanDoMove(m));
-          v.push_back(m);
-        }
-      }
-      //Check gap, also X B C
-      if (m_area[x][y] != Square::empty && y + 2 < n_rows && m_area[x][y+1] == Square::empty && m_area[x][y] == m_area[x][y+2])
-      {
-        const Move m ( Move(x,y+1,SquareToPlayer(m_area[x][y])) );
-        assert(CanDoMove(m));
-        v.push_back(m);
+        if (CanDoMove(x, y) && (*i)(x, y)) moves.push_back({x, y});
       }
     }
   }
-  return v;
+  return moves[std::rand() % moves.size()];
 }
 
-std::optional<ribi::con3::Move> ribi::con3::Game::CheckTwoDiagonally() const
+std::ostream& ribi::con3::operator<<(std::ostream& os, const Game& game)
 {
-  std::vector<Move> v;
-
-  const int n_rows = GetRows();
-  for (int y=0; y!=n_rows-1; ++y) //-1 To prevent out of range
+  for (int y = 0; y != game.GetRows(); ++y)
   {
-    const int n_cols = GetCols();
-    for (int x=0; x!=n_cols-1; ++x) //-1 to prevent out of range
+    for (int x = 0; x != game.GetCols(); ++x)
     {
-      if (m_area[x][y] == PlayerToSquare(m_player) && m_area[x+1][y+1] == PlayerToSquare(m_player))
-      {
-        if (m_area[x+1][y] == Square::empty)
-        {
-          const Move m ( Move(x+1,y,SquareToPlayer(m_area[x][y])) );
-          assert(CanDoMove(m));
-          v.push_back(m);
-        }
-        if (m_area[x][y+1] == Square::empty)
-        {
-          const Move m ( Move(x,y+1,SquareToPlayer(m_area[x][y])) );
-          assert(CanDoMove(m));
-          v.push_back(m);
-        }
-      }
+      os << ".123"[static_cast<int>(game.GetSquare(x, y))];
     }
+    os << '\n';
   }
-  if (v.empty())
-  {
-    return std::nullopt;
-  }
-  const auto m = v[std::rand() % v.size()];
-  assert(CanDoMove(m));
-  return m;
+  return os;
 }
-
-std::optional<ribi::con3::Move> ribi::con3::Game::CheckOneOther(const std::bitset<3>& is_player_human) const
-{
-  std::vector<Move> v;
-
-  const int n_rows = GetRows();
-
-  for (int y=0; y!=n_rows; ++y)
-  {
-    const int n_cols = GetCols();
-    for (int x=0; x!=n_cols; ++x)
-    {
-      if (m_area[x][y] != Square::empty)
-      {
-        if (y >= 1 && m_area[x][y-1] == Square::empty)
-        {
-          const Move m ( Move(x,y-1,SquareToPlayer(m_area[x][y])) );
-          assert(CanDoMove(m));
-          v.push_back(m);
-        }
-        if (y < n_rows-1)
-        {
-          if (m_area[x][y+1] == Square::empty)
-          {
-            const Move m ( Move(x,y+1,SquareToPlayer(m_area[x][y])) );
-            assert(CanDoMove(m));
-            v.push_back(m);
-          }
-        }
-        if (x >= 1)
-        {
-          if (m_area[x-1][y] == Square::empty)
-          {
-            const Move m ( Move(x-1,y,SquareToPlayer(m_area[x][y])) );
-            assert(CanDoMove(m));
-            v.push_back(m);
-          }
-        }
-        if (x < n_cols-1)
-        {
-          if (m_area[x+1][y] == Square::empty)
-          {
-            const Move m ( Move(x+1,y,SquareToPlayer(m_area[x][y])) );
-            assert(CanDoMove(m));
-            v.push_back(m);
-          }
-        }
-      }
-    }
-  }
-  if (v.empty())
-  {
-    return std::nullopt;
-  }
-
-  {
-    //Get anti-human moves
-    std::vector<Move> w;
-    for(const auto m: v)
-    {
-      assert(CanDoMove(m));
-      if (IsPlayerHuman(m.GetPlayer(),is_player_human))
-        w.push_back(m);
-    }
-    //If there are anti-player moves, choose one at random
-    if (!w.empty())
-    {
-      const auto m = w[std::rand() % w.size()]; //ex-bug ('w.size()' was 'v.size()')
-      assert(CanDoMove(m));
-      return m;
-    }
-  }
-
-  {
-    //Get moves anti-next-player
-    const Player next_player_index = GetNextPlayer();
-    std::vector<Move> w;
-    for(const auto m: v)
-    {
-      assert(CanDoMove(m));
-      if (m.GetPlayer() == next_player_index)
-        w.push_back(m);
-    }
-    //If there are anti-next-player moves, choose one at random
-    if (!w.empty())
-    {
-      const auto m = w[std::rand() % w.size()];
-      assert(CanDoMove(m));
-      return m;
-    }
-  }
-  //Choose a move at random
-  {
-    assert(v.size() != 0);
-    const auto m = v[std::rand() % v.size()];
-    assert(CanDoMove(m));
-    return m;
-  }
-}
-
-ribi::con3::Move ribi::con3::Game::MakeRandomMove() const
-{
-  std::vector<Move> v;
-  const int n_cols = GetCols();
-  const int n_rows = GetRows();
-
-  for (int y=0; y!=n_rows; ++y)
-  {
-    for (int x=0; x!=n_cols; ++x)
-    {
-      if (this->GetSquare(x,y) == Square::empty)
-      {
-        const Move m ( Move(x,y,m_player) );
-        assert(CanDoMove(m));
-        v.push_back(m);
-      }
-    }
-  }
-  assert(!v.empty() && "SuggestMove must not be called when the board is full");
-  const int index = std::rand() % v.size();
-  return v[index];
-}
-
-int ribi::con3::Game::GetCols() const noexcept
-{
-  assert(!m_area.empty());
-  return m_area.size();
-}
-
-ribi::con3::Player ribi::con3::Game::GetNextPlayer() const noexcept
-{
-  return ribi::con3::GetNextPlayer(m_player);
-}
-
-int ribi::con3::Game::GetRows() const noexcept
-{
-  assert(!m_area.empty());
-  return m_area[0].size();
-}
-
-bool ribi::con3::Game::IsDraw() const noexcept
-{
-  const int n_cols = GetCols();
-  const int n_rows = GetRows();
-  for (int y=0; y!=n_rows; ++y)
-  {
-    for (int x=0; x!=n_cols; ++x)
-    {
-      assert(CanGetSquare(x,y));
-      if (GetSquare(x,y) == Square::empty) { return false; }
-    }
-  }
-  return true;
-}
-
-bool ribi::con3::Game::IsPlayerHuman(const Player player, const std::bitset<3>& is_player_human) const noexcept
-{
-  switch (player)
-  {
-    case Player::player1: return is_player_human[0];
-    case Player::player2: return is_player_human[1];
-    default: break;
-  }
-  assert(player == Player::player3);
-  return is_player_human[2];
-}
-
-ribi::con3::Square ribi::con3::Game::PlayerToSquare(const Player player) const noexcept
-{
-  switch (player)
-  {
-    case Player::player1: return Square::player1;
-    case Player::player2: return Square::player2;
-    default: break;
-  }
-  assert(player == Player::player3);
-  return Square::player3;
-}
-
-void ribi::con3::Game::Restart() noexcept
-{
-  m_area = std::vector<std::vector<Square> >(GetCols(),
-    std::vector<Square>(GetRows(),Square::empty));
-  m_player = Player::player1;
-}
-
-ribi::con3::Player ribi::con3::Game::SquareToPlayer(const Square square) const noexcept
-{
-  switch (square)
-  {
-    case Square::player1: return Player::player1;
-    case Square::player2: return Player::player2;
-    default: break;
-  }
-  assert(square == Square::player3);
-  return Player::player3;
-}
-
-ribi::con3::Winner ribi::con3::Game::SquareToWinner(const Square square) const noexcept
-{
-  switch (square)
-  {
-    case Square::player1: return Winner::player1;
-    case Square::player2: return Winner::player2;
-    default: break;
-  }
-  assert(square == Square::player3);
-  return Winner::player3;
-}
-

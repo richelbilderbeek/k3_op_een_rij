@@ -21,6 +21,21 @@ Image                                       |Name
 ![Marthe De Pillecyn](K3OpEenRijMarthe.png) | Marthe De Pillecyn
 ![Tyler](K3OpEenRijTyler.png)               | Tyler
 
+## May these photos be used?
+
+There is no permission to use these photos, and no objection either.
+These are the reasons to use these anyway:
+
+- The creator of this game has contacted Studio 100,
+  the company behind K3, but never got a reply
+- The photos are too small to be useful in other contexts:
+  these are 50 x 50 pixels
+- The game is free
+
+These three combined feel good enough.
+
+The photos are not covered by the license of the code of the game.
+
 ## Why the male images?
 
 Because gender equality.
